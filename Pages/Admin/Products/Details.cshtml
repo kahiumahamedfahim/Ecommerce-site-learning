@@ -1,0 +1,66 @@
+@page
+@model EcommerceRazorApp.Pages.Admin.Products.DetailsModel
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h2>@Model.Product?.Name</h2>
+            <hr />
+
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    @if (!string.IsNullOrEmpty(Model.Product?.ImageUrl))
+                    {
+                        <img src="@Model.Product.ImageUrl" class="img-fluid rounded" alt="Product Image" />
+                    }
+                    else
+                    {
+                        <div class="bg-light p-5 text-center rounded">No Image</div>
+                    }
+                </div>
+
+                <div class="col-md-8">
+                    <table class="table">
+                        <tr>
+                            <td><strong>ID:</strong></td>
+                            <td>@Model.Product?.ProductId</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Name:</strong></td>
+                            <td>@Model.Product?.Name</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Category:</strong></td>
+                            <td>@Model.Product?.Category?.Name</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Price:</strong></td>
+                            <td>@Model.Product?.Price.ToString("C")</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock:</strong></td>
+                            <td><span class="badge bg-info">@Model.Product?.Stock</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Featured:</strong></td>
+                            <td>@(Model.Product?.IsFeatured == true ? "? Yes" : "? No")</td>
+                        </tr>
+                    </table>
+
+                    <div class="alert alert-info">
+                        <h5>Description</h5>
+                        <p>@Model.Product?.Description</p>
+                    </div>
+
+                    <a asp-page="Edit" asp-route-id="@Model.Product?.ProductId" class="btn btn-warning">
+                        <i class="bi bi-pencil"></i> Edit
+                    </a>
+                    <a asp-page="Index" class="btn btn-secondary">Back</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

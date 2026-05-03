@@ -1,0 +1,39 @@
+@page
+@model EcommerceRazorApp.Pages.Admin.Categories.EditModel
+@{
+    ViewData["Title"] = "Edit Category";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <h2>Edit Category</h2>
+            <hr />
+
+            <form method="post">
+                <input type="hidden" asp-for="Category.CategoryId" />
+
+                <div class="mb-3">
+                    <label asp-for="Category.Name" class="form-label"></label>
+                    <input asp-for="Category.Name" class="form-control" />
+                    <span asp-validation-for="Category.Name" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Category.Description" class="form-label"></label>
+                    <textarea asp-for="Category.Description" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Category.Description" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check"></i> Update</button>
+                    <a asp-page="Index" class="btn btn-secondary"><i class="bi bi-x"></i> Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
